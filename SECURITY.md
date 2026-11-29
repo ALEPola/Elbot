@@ -34,6 +34,14 @@ other setuptools findings or macOS packaging. Remove it after a tested
 Nextcord/Python migration permits setuptools 83+.
 Source: https://osv.dev/vulnerability/PYSEC-2026-3447
 
+The audit also excludes GHSA-xmj3-9gf7-h52w (fixed in setuptools 84.1.0, LOW):
+a crafted wheel's `namespace_packages.txt` can make setuptools' legacy
+`install_as_egg` path create an `__init__.py` outside the destination, but
+only on Windows (drive-qualified path handling). The Pi is Linux and Elbot
+does not install wheels through that path. It is excluded for the same
+Nextcord/`pkg_resources` reason as above; remove it with that exception.
+Source: https://osv.dev/vulnerability/GHSA-xmj3-9gf7-h52w
+
 ## Service isolation
 
 Deployment uses strict SSH host-key verification. Configure verified public
